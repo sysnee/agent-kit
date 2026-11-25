@@ -9,7 +9,7 @@ a compose file, PostgreSQL without exposing passwords, and the `sysnee` CLI) and
 ## Install
 
 ```bash
-claude plugin marketplace add sysnee/agent-kit#v1.1.0
+claude plugin marketplace add sysnee/agent-kit#v1.2.0
 claude plugin install sysnee@sysnee
 ```
 

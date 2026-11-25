@@ -5,7 +5,7 @@ description: Use when running a containerized app on Sysnee Apps (sysnee.app) fr
 
 # Container apps on Sysnee (Apps)
 
-A Sysnee app runs a Docker Compose project: several services, one of them public at `https://<name>.sysnee.app`. Sysnee checks the compose file, builds or pulls each image, and starts the new version next to the old one before switching traffic. Containers run in gVisor, on a private network of their own app. Creating apps needs a level-3 account (verified email, second factor, verified billing).
+A Sysnee app runs a Docker Compose project: several services, one of them public at `https://<name>.sysnee.app`. Sysnee checks the compose file, builds or pulls each image, and starts the new version next to the old one before switching traffic. Containers run in gVisor, on a private network of their own app. Creating apps needs a level-3 account: verified email, a second factor, and billing details with a saved card (no overdue invoice). Check first with `sysnee account status` or MCP `whoami` (`account.can_create.app`); if a step is missing, give the user the link from `actions` and wait with `sysnee account wait --for app`. Never ask for card or billing data yourself.
 
 For a site with no server process, use `sysnee-deploy` instead: it is cheaper and simpler.
 
@@ -17,7 +17,7 @@ Sysnee looks for `compose.yaml`, `compose.yml`, `docker-compose.yaml` or `docker
 - **Ignored with a warning**: `container_name`, `hostname`, `networks`, `restart`, `labels`, `logging`, `cpus`, `mem_limit`, `deploy.resources`, `pull_policy`. Size and replicas come from the app's settings.
 - **Volumes**: named volumes only, declared under top-level `volumes:`. A service with a volume runs one replica, and its deploys stop the old version first (a few seconds of downtime).
 - **Images**: public images only, `linux/amd64`. `build` takes `context`, `dockerfile`, `args`, `target`, with the context inside the repository.
-- **Public service**: if exactly one service has `ports`, it is public on its first container port. With more than one, the user picks it in the console. Other services find each other by service name (`redis:6379`).
+- **Public service**: if exactly one service has `ports`, it is public on its first container port. With more than one, set it when creating the app (`sysnee apps create <name> --public-service <service> [--public-port <port>]`, or `create_app` with `public_service`) or in the console's app settings. Other services find each other by service name (`redis:6379`).
 - Replace `env_file` with app variables (section 3). Don't put secrets in the compose file.
 
 A `healthcheck` on the public service makes rollouts safer: without one, Sysnee only waits for the port to accept connections. A new version has 3 minutes to become healthy, or it is removed and the old one stays live.
@@ -33,7 +33,7 @@ Write state that must survive restarts to a volume: the container's filesystem c
 3. `deploy_app` returns a one-time URL (15 minutes) for a `PUT` of the zip. Run the command it gives.
 4. Follow with `list_app_deployments` and `get_app_deployment_logs` (`offset` = the last `next_offset`) until the status is `ready` and live, or `failed`. Then `get_app` shows each service's state.
 
-**With the CLI:** `sysnee apps deploy . --app <name>` zips, uploads and follows the build and rollout.
+**With the CLI:** `sysnee apps create <name>` (after the user agrees; `--compose-path` and `--root-dir` when the compose file isn't at the root), then `sysnee apps deploy . --app <name>` zips, uploads and follows the build and rollout. A create refused with exit `4` lists the missing account steps with links.
 
 Apps connected to GitHub or GitLab deploy on every push; `redeploy_app` builds the branch head again.
 

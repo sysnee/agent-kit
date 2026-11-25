@@ -1,7 +1,11 @@
 # Changelog
 
-## Unreleased
+## v1.2.0 (2026-11-30)
 
+- From no account to a running app: `sysnee` tells the agent to start with `sysnee signup` when the user has no account, hand over the link for each browser step (sign-up, email, second factor, billing) and wait, never asking for card, PIX or billing data.
+- `sysnee-cli` pins `@sysnee/cli@1.2.0`: `signup`, `login --no-wait` / `--wait`, `account status`, `account wait --for <kind>`, exit code `4` (a person must finish a step in the browser) and the `details.actions` links.
+- `sysnee-apps` checks the account before creating an app (`sysnee account status`, `whoami`'s `account` over MCP) and sets the public service with `apps create --public-service` / `--public-port`.
+- `sysnee-postgres` waits for the account the same way before creating a database.
 - `sysnee-apps`: app builds can take up to 40 minutes (was 20).
 
 ## v1.1.0 (2026-11-24)

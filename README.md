@@ -22,7 +22,7 @@ Read https://docs.sysnee.com/agent-setup/prompt.md and help me set up Sysnee in 
 Or by hand, in Claude Code:
 
 ```bash
-claude plugin marketplace add sysnee/agent-kit#v1.1.0
+claude plugin marketplace add sysnee/agent-kit#v1.2.0
 claude plugin install sysnee@sysnee
 ```
 
@@ -42,11 +42,11 @@ access at any time in **Console → Security → Authorized apps**.
 
 ## Versions
 
-Releases are signed git tags (`v1.1.0`). Install by tag, as above: the marketplace then
+Releases are signed git tags (`v1.2.0`). Install by tag, as above: the marketplace then
 stays on that version until you add a newer tag. Auto-update is off by default for
 third-party marketplaces, and we recommend keeping it off.
 
-Check a tag's signature with `git tag -v v1.1.0`. See [CHANGELOG.md](CHANGELOG.md).
+Check a tag's signature with `git tag -v v1.2.0`. See [CHANGELOG.md](CHANGELOG.md).
 
 ## Security
 
