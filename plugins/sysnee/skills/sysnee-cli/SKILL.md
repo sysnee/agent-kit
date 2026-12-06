@@ -5,7 +5,7 @@ description: Use when running the sysnee CLI (@sysnee/cli) from a terminal, scri
 
 # The `sysnee` CLI
 
-Install the pinned version (Node.js 20+): `npm install -g @sysnee/cli@1.2.0`, or run it with `npx @sysnee/cli@1.2.0 <command>`. Ask before installing globally.
+Install the pinned version (Node.js 20+): `npm install -g @sysnee/cli@1.3.0`, or run it with `npx @sysnee/cli@1.3.0 <command>`. Ask before installing globally.
 
 ## Sign-in
 
@@ -34,8 +34,10 @@ sysnee apps deploy . --app <name>          # zip the compose project, upload, fo
 sysnee apps list | info <app> | logs <app> [--service <name>] [--follow]
 sysnee apps env set <app> KEY=value [--service <name>]
 sysnee apps rollback <app> <deployment>
-sysnee db create <name> --dotenv .env     # password goes to .env, never printed
+sysnee db create <name> --dotenv .env     # DATABASE_URL (pooled) + DIRECT_URL into .env, password never printed
 sysnee db info <database>
+sysnee db backups <database>              # restore window: any moment of the last 7 days
+sysnee db restore <database> <new-name> --time <ISO UTC> --dotenv .env.restore   # NEW database; ask first: billed
 sysnee usage
 sysnee schema                             # every command and option as JSON
 ```
