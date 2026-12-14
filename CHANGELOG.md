@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.3.1 (2026-12-14)
+
+- `sysnee-postgres`: new database sizes. `medium` is now 1 vCPU and 4 GB, `high` 2 vCPU and 8 GB (were 1 vCPU and 1 GB, 1.5 vCPU and 2 GB). `low` is unchanged.
+
 ## v1.3.0 (2026-12-06)
 
 - `sysnee-postgres`: two connection strings, `DATABASE_URL` through the new per-database PgBouncer pooler (transaction mode, `<slug>-pooler` host) and `DIRECT_URL` for migrations and session features; Prisma `directUrl` / Prisma 7 config, Drizzle migrations on `DIRECT_URL`.

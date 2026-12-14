@@ -17,7 +17,7 @@ You never see a Sysnee database password, and you must keep it that way:
 
 Databases cost money per hour while they exist: **ask the user first**, stating size and storage. Creating needs the organization owner with account level 3 (verified email, second factor, verified billing); if a step is missing, give the user the link from `actions` (MCP error or `sysnee db create` exit `4`) and wait with `sysnee account wait --for database`. Never ask for card or billing data.
 
-Sizes: `low` (0.5 vCPU, 256 MB), `medium` (1 vCPU, 1 GB), `high` (1.5 vCPU, 2 GB). Storage from 2 GB. Versions 16, 17, 18. Names: up to 56 lowercase letters, digits and hyphens, starting with a letter.
+Sizes: `low` (0.5 vCPU, 256 MB), `medium` (1 vCPU, 4 GB), `high` (2 vCPU, 8 GB). Storage from 2 GB. Versions 16, 17, 18. Names: up to 56 lowercase letters, digits and hyphens, starting with a letter.
 
 **Preferred: the CLI writes the password straight into `.env`:**
 
