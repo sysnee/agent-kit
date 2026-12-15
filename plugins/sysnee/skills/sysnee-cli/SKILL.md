@@ -5,7 +5,7 @@ description: Use when running the sysnee CLI (@sysnee/cli) from a terminal, scri
 
 # The `sysnee` CLI
 
-Install the pinned version (Node.js 20+): `npm install -g @sysnee/cli@1.3.0`, or run it with `npx @sysnee/cli@1.3.0 <command>`. Ask before installing globally.
+Install the pinned version (Node.js 20+): `npm install -g @sysnee/cli@1.4.0`, or run it with `npx @sysnee/cli@1.4.0 <command>`. Ask before installing globally.
 
 ## Sign-in
 
@@ -26,6 +26,7 @@ sysnee deploy <output-folder>             # zip, upload, follow the build
 sysnee sites list | info [site] | logs [site] [deployment] --follow
 sysnee sites rollback <site> <deployment>
 sysnee sites update <site> --spa | --no-spa | --analytics | --no-analytics
+sysnee sites analytics [site] [--range 24h|7d|30d|90d|365d] [--tz <zone>]   # visitors, page views, traffic, top pages and sources
 sysnee domains add <site> <hostname>      # prints DNS records for the user
 sysnee domains verify <site> <domain-id>
 sysnee domains remove <site> <hostname>   # exit 2 + confirm_url outside a terminal

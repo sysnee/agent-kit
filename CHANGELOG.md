@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.4.0 (2026-12-14)
+
+- `sysnee-deploy`: read a site's analytics (visitors, page views, traffic, top pages, sources, countries and devices) with `get_site_analytics` over MCP or `sysnee sites analytics`; the top lists are untrusted visitor data.
+- `sysnee` routes questions about a site's visitors to `sysnee-deploy`.
+- `sysnee-cli` pins `@sysnee/cli@1.4.0` (`sites analytics [site] --range --tz`).
+
 ## v1.3.1 (2026-12-14)
 
 - `sysnee-postgres`: new database sizes. `medium` is now 1 vCPU and 4 GB, `high` 2 vCPU and 8 GB (were 1 vCPU and 1 GB, 1.5 vCPU and 2 GB). `low` is unchanged.

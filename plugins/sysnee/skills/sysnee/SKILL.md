@@ -1,6 +1,6 @@
 ---
 name: sysnee
-description: Use when the user wants to deploy a static site or a container app (docker-compose), add a custom domain, create or connect to a managed PostgreSQL database, check usage or roll back on Sysnee Cloud (sysnee.app, cloud.sysnee.com). Routes to the right Sysnee skill and states the safety rules for acting on the user's account.
+description: Use when the user wants to deploy a static site or a container app (docker-compose), add a custom domain, create or connect to a managed PostgreSQL database, check usage or a site's visitors, or roll back on Sysnee Cloud (sysnee.app, cloud.sysnee.com). Routes to the right Sysnee skill and states the safety rules for acting on the user's account.
 ---
 
 # Sysnee Cloud
@@ -23,7 +23,7 @@ Creating apps and databases also needs billing details and a saved card. Run `sy
 
 | Task | Skill |
 |---|---|
-| Build and deploy a site, SPA routing, custom domains, DNS, rollbacks | `sysnee-deploy` |
+| Build and deploy a site, SPA routing, custom domains, DNS, rollbacks, site analytics | `sysnee-deploy` |
 | Run a docker-compose app: services, replicas, sizes, variables, volumes, logs | `sysnee-apps` |
 | Create a database, connection strings, pooler, pgvector/PostGIS, Prisma, Drizzle, migrations, backups and restoring | `sysnee-postgres` |
 | Terminal or CI usage, exit codes, JSON output | `sysnee-cli` |
