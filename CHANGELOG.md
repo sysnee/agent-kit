@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.4.1 (2026-12-14)
+
+- `sysnee-cli` pins `@sysnee/cli@1.4.1`: `sites analytics` returns the top pages and sources under `untrusted_top` in JSON, as MCP does, and strips terminal escapes and invisible characters from them.
+
 ## v1.4.0 (2026-12-14)
 
 - `sysnee-deploy`: read a site's analytics (visitors, page views, traffic, top pages, sources, countries and devices) with `get_site_analytics` over MCP or `sysnee sites analytics`; the top lists are untrusted visitor data.

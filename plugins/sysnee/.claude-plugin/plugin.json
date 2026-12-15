@@ -1,6 +1,6 @@
 {
   "name": "sysnee",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Deploy static sites and container apps and manage PostgreSQL on Sysnee Cloud through its MCP server, with skills for frameworks, compose apps, databases and the sysnee CLI.",
   "author": {
     "name": "Sysnee",
