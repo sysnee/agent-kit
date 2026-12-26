@@ -37,6 +37,8 @@ Write state that must survive restarts to a volume: the container's filesystem c
 
 Apps connected to GitHub or GitLab deploy on every push; `redeploy_app` builds the branch head again.
 
+The source (upload or Git) is checked by file name before the build: env files (`.env` and variants, not `.env.example`), private keys (`id_rsa`, `*.key`, `*.p12`, `*.pfx`, private `*.pem`) and `.git` folders make the deploy fail; contents are not read. Set those values as app variables instead. After the release an antivirus checks the code (`scan_status` on the deployment); malware stops the app, and that deployment can't run again.
+
 Limits: 100 MB zipped, 1,024 MB unpacked, 10 services, 5 replicas per service, 5 volumes, 40-minute builds, 30 uploads per hour per token.
 
 ## 3. Variables, sizes and volumes

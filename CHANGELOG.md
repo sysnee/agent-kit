@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.5.0 (2026-12-26)
+
+- `sysnee-deploy`: pause a site without deleting anything (`pause_site` / `sysnee sites pause`): its address and custom domains answer "temporarily unavailable" (HTTP 503) until `resume_site` / `sysnee sites resume`. The agent asks first, offers it before a deletion, and knows that a deploy to a paused site stays offline until it is resumed.
+- `sysnee-cli` pins `@sysnee/cli@1.5.0` (`sites pause <site>`, `sites resume <site>`; `sites list` shows each site's status).
+- `sysnee`: pausing a site is a production change the agent asks about first.
+- `sysnee`: prices only from the MCP tools `get_prices` and `estimate_cost` (the calculator's calculation), past months and invoices with `get_usage_months` and `list_invoices`, the docs with `search_docs` and `read_doc`, and a project's resources at once with `get_project_overview`.
+- `sysnee-postgres`: `connection_snippet` returns the `.env`, Prisma 6/7, Drizzle, `pg` or `psql` setup for a database, with `<PASSWORD>`.
+- `sysnee-deploy`, `sysnee-apps`: a zip can also be published in steps over MCP (`stage_upload`, `get_staged_upload`, `deploy_staged_upload`): inspected (file names that hold secrets) before anything goes live, and the platform's antivirus checks it after, like any deploy; a site refuses a zip with secrets.
+- `sysnee-deploy` and `sysnee-apps`: every site and app deploy is checked by file name before it goes live (env files, private keys, `.git` folders fail it; contents are not read) and by an antivirus after; the agent reads the files from the log, fixes the project and deploys again, and knows `scan_status` and what a malware finding does.
+
 ## v1.4.1 (2026-12-14)
 
 - `sysnee-cli` pins `@sysnee/cli@1.4.1`: `sites analytics` returns the top pages and sources under `untrusted_top` in JSON, as MCP does, and strips terminal escapes and invisible characters from them.

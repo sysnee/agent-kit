@@ -33,6 +33,7 @@ Then wait until `get_database` reports it running before connecting.
 
 ## Connecting
 
+- Over MCP, `connection_snippet` (kinds `env`, `prisma`, `prisma7`, `drizzle`, `node-pg`, `psql`) returns the files below already filled in for the database, with `<PASSWORD>` as the placeholder.
 - Two hosts, same user, password and port 5432: the **pooler** `<name>-<suffix>-pooler.pgs.br-sp-1.sysnee.com` (PgBouncer, transaction mode) for the app's `DATABASE_URL`, and the **direct** host `<name>-<suffix>.pgs.br-sp-1.sysnee.com` for `DIRECT_URL`. Both come from `get_database` / `sysnee db info`.
 - Use `DIRECT_URL` for migrations, `pg_dump`, `LISTEN`/`NOTIFY`, session-level `SET`, advisory locks or temp tables held across transactions. Everything else goes through the pooler. Prepared statements work through it; no `pgbouncer=true` flag.
 - **TLS is required.** Keep `?sslmode=require` in the URL. Routing uses SNI, so the client must send TLS with the hostname (use the hostname, never an IP).
